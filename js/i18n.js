@@ -18,7 +18,15 @@ window.I18N = {
             identifiers: 'Academic identifiers',
             projectFilters: 'Filter projects by category',
             closeModal: 'Close project details',
-            backToTop: 'Back to top'
+            backToTop: 'Back to top',
+            heroSlides: 'Hero background slides',
+            heroPause: 'Pause background slideshow',
+            heroPlay: 'Resume background slideshow',
+            heroGoTo: 'Show background slide',
+            lightboxLabel: 'Image preview',
+            lightboxClose: 'Close image preview',
+            lightboxPrev: 'Previous image',
+            lightboxNext: 'Next image'
         },
         nav: {
             research: 'Research',
@@ -87,6 +95,8 @@ window.I18N = {
             emailLabel: 'Email',
             copyBtn: 'Copy email',
             copiedMsg: 'Email copied to clipboard.',
+            qrLabel: 'QR Code',
+            qrNote: 'Scan for quick mobile access.',
             disclaimer: 'Views, projects, and doctoral research presented on this website are strictly personal and independent academic work.',
             formName: 'Name',
             formEmail: 'Email',
@@ -112,7 +122,9 @@ window.I18N = {
             context: 'Context & Brief',
             methodology: 'Methodology & Process',
             technology: 'Technology & Tools',
-            outcome: 'Impact / Outcome'
+            outcome: 'Impact / Outcome',
+            gallery: 'Gallery & Documentation',
+            openImage: 'Open full-size preview'
         },
         footer: {
             location: 'Lisbon, Portugal',
@@ -134,7 +146,15 @@ window.I18N = {
             identifiers: 'Identificadores académicos',
             projectFilters: 'Filtrar projetos por categoria',
             closeModal: 'Fechar detalhes do projeto',
-            backToTop: 'Voltar ao topo'
+            backToTop: 'Voltar ao topo',
+            heroSlides: 'Slides de fundo',
+            heroPause: 'Pausar apresentação de fundo',
+            heroPlay: 'Retomar apresentação de fundo',
+            heroGoTo: 'Mostrar slide de fundo',
+            lightboxLabel: 'Pré-visualização da imagem',
+            lightboxClose: 'Fechar pré-visualização da imagem',
+            lightboxPrev: 'Imagem anterior',
+            lightboxNext: 'Imagem seguinte'
         },
         nav: {
             research: 'Investigação',
@@ -203,6 +223,8 @@ window.I18N = {
             emailLabel: 'E-mail',
             copyBtn: 'Copiar e-mail',
             copiedMsg: 'E-mail copiado.',
+            qrLabel: 'Código QR',
+            qrNote: 'Digitalize para acesso rápido no telemóvel.',
             disclaimer: 'As opiniões, projetos e investigação doutoral apresentados neste site refletem estritamente trabalho pessoal e académico independente.',
             formName: 'Nome',
             formEmail: 'E-mail',
@@ -228,7 +250,9 @@ window.I18N = {
             context: 'Contexto e Desafio',
             methodology: 'Metodologia e Processo',
             technology: 'Tecnologia e Ferramentas',
-            outcome: 'Impacto / Resultado'
+            outcome: 'Impacto / Resultado',
+            gallery: 'Galeria e Documentação',
+            openImage: 'Abrir pré-visualização completa'
         },
         footer: {
             location: 'Lisboa, Portugal',

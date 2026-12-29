@@ -1,18 +1,29 @@
 /**
  * Single Source of Truth — Renato Braga de Andrade
  *
+ * All media paths point to `./assets/img/...` (case-sensitive for GitHub Pages).
+ *
  * HOW TO ADD YOUR TWO UPCOMING PROJECTS:
- * Scroll to the `NEW PROJECT TEMPLATES` comment inside `PROJECTS` below,
- * copy one object, uncomment it, fill in `en`/`pt` text, and save.
+ * Scroll to the `NEW PROJECT TEMPLATES` comment inside `projects` below,
+ * copy one object, uncomment it, fill in `en`/`pt` text and asset paths, and save.
  * You never need to edit `index.html`.
- * Review dates, certifications, and project descriptions before publishing.
  */
 window.SITE_DATA = {
     config: {
         email: 'rbdeandrade@gmail.com',
         // Optional: paste a Formspree endpoint (e.g. "https://formspree.io/f/xxxxxx")
         // to send contact form submissions directly. Leave empty "" for safe mailto fallback.
-        contactEndpoint: ''
+        contactEndpoint: '',
+        // Hero background slideshow (respects prefers-reduced-motion)
+        heroImages: [
+            './assets/img/hero0.jpg',
+            './assets/img/hero1.jpg',
+            './assets/img/hero2.jpg',
+            './assets/img/hero3.jpg',
+            './assets/img/hero4.jpg',
+            './assets/img/hero5.jpg'
+        ],
+        heroIntervalMs: 6500
     },
 
     researchTopics: [
@@ -77,7 +88,10 @@ window.SITE_DATA = {
             category: 'research', // 'research' | 'ar' | 'mobile' | 'web'
             coverClass: 'cover-civic',
             mark: 'P1',
-            image: '', // Optional: './img/project-1.jpg'
+            thumb: '',   // Lightweight card image, e.g. './assets/img/project-1-thumb.jpg'
+            image: '',   // Full cover in modal, e.g. './assets/img/portfolio/project-1.png'
+            logo: '',    // Optional project logo shown inside modal
+            gallery: [], // Optional array of { src: './assets/img/...', alt: { en: '...', pt: '...' } }
             year: '2026',
             badge: { en: 'New', pt: 'Novo' },
             title: { en: 'Upcoming Project Title 1', pt: 'Título do Projeto 1' },
@@ -94,13 +108,16 @@ window.SITE_DATA = {
         },
         */
 
-        // 1. Project C.A.I.S.
+        // 1. Project C.A.I.S. (no image yet — uses .cover-civic typographic fallback)
         {
             id: 'project-cais',
             category: 'research',
             coverClass: 'cover-civic',
             mark: 'C.A.I.S.',
+            thumb: '',
             image: '',
+            logo: '',
+            gallery: [],
             year: '2025–2026',
             badge: { en: 'Doctoral Research', pt: 'Investigação Doutoral' },
             title: { en: 'Project C.A.I.S.', pt: 'Projeto C.A.I.S.' },
@@ -137,7 +154,21 @@ window.SITE_DATA = {
             category: 'ar',
             coverClass: 'cover-ar',
             mark: 'EDP Vision',
-            image: '',
+            thumb: './assets/img/edp2019thumb.jpg',
+            image: './assets/img/portfolio/edp.png',
+            logo: './assets/img/edpvision/edpvisionlogo.png',
+            gallery: [
+                { src: './assets/img/edpvision/edpbanner.jpg', alt: { en: 'EDP Vision project banner', pt: 'Banner do projeto EDP Vision' } },
+                { src: './assets/img/edpvision/edpfinalist.jpg', alt: { en: 'EDP University Challenge finalist presentation', pt: 'Apresentação finalista no EDP University Challenge' } },
+                { src: './assets/img/edpvision/edpprocess.png', alt: { en: 'EDP Vision design process overview', pt: 'Processo de design do EDP Vision' } },
+                { src: './assets/img/edpvision/edpproto1.jpg', alt: { en: 'EDP Vision prototype screen 1', pt: 'Protótipo EDP Vision 1' } },
+                { src: './assets/img/edpvision/edpproto2.jpg', alt: { en: 'EDP Vision prototype screen 2', pt: 'Protótipo EDP Vision 2' } },
+                { src: './assets/img/edpvision/edpvr.jpg', alt: { en: 'EDP Vision VR store experience', pt: 'Experiência de loja em RV do EDP Vision' } },
+                { src: './assets/img/edpvision/technologies.jpg', alt: { en: 'Technologies used in EDP Vision', pt: 'Tecnologias utilizadas no EDP Vision' } },
+                { src: './assets/img/edpvision/testqrcode.jpg', alt: { en: 'WebAR test QR code for EDP Vision', pt: 'Código QR de teste WebAR do EDP Vision' } }
+                // 18.3 MB GIF — convert to compressed MP4/WebM before enabling:
+                // , { src: './assets/img/edpvision/edpportal.gif', alt: { en: 'EDP Vision portal demo', pt: 'Demonstração do portal EDP Vision' } }
+            ],
             year: '2019',
             badge: { en: 'Finalist · EDP UC', pt: 'Finalista · EDP UC' },
             title: { en: 'EDP Vision — AR/VR Store of the Future', pt: 'EDP Vision — Loja do Futuro em RA/RV' },
@@ -174,7 +205,15 @@ window.SITE_DATA = {
             category: 'web',
             coverClass: 'cover-coffee',
             mark: 'Melhor Grão',
-            image: '',
+            thumb: './assets/img/melhorgraothumb.jpg',
+            image: './assets/img/portfolio/melhorgrao.png',
+            logo: '',
+            gallery: [
+                { src: './assets/img/melhorgrao/melhorgrao.png', alt: { en: 'Melhor Grão website overview', pt: 'Visão geral do website Melhor Grão' } },
+                { src: './assets/img/melhorgrao/mg1.png', alt: { en: 'Melhor Grão visual layout 1', pt: 'Layout visual Melhor Grão 1' } },
+                { src: './assets/img/melhorgrao/mg2.png', alt: { en: 'Melhor Grão visual layout 2', pt: 'Layout visual Melhor Grão 2' } },
+                { src: './assets/img/melhorgrao/mg3.png', alt: { en: 'Melhor Grão visual layout 3', pt: 'Layout visual Melhor Grão 3' } }
+            ],
             year: '2017–2018',
             badge: { en: 'Web & Brand', pt: 'Web e Marca' },
             title: { en: 'Melhor Grão — Specialty Coffee', pt: 'Melhor Grão — Café Especial' },
@@ -205,13 +244,16 @@ window.SITE_DATA = {
             links: { website: '', github: '' }
         },
 
-        // 4. Encontra Cultura
+        // 4. Encontra Cultura (no image yet — uses .cover-culture typographic fallback)
         {
             id: 'encontra-cultura',
             category: 'research',
             coverClass: 'cover-culture',
             mark: 'Encontra Cultura',
+            thumb: '',
             image: '',
+            logo: '',
+            gallery: [],
             year: '2023–2026',
             badge: { en: 'Cultural Platform', pt: 'Plataforma Cultural' },
             title: { en: 'Encontra Cultura', pt: 'Encontra Cultura' },
@@ -248,7 +290,10 @@ window.SITE_DATA = {
             category: 'mobile',
             coverClass: 'cover-mobile',
             mark: 'Paybyrd App',
-            image: '',
+            thumb: './assets/img/portfolio/paybyrdoffice.png',
+            image: './assets/img/portfolio/paybyrdoffice.png',
+            logo: '',
+            gallery: [],
             year: '2024–2025',
             badge: { en: 'Internal Tool', pt: 'Ferramenta Interna' },
             title: { en: 'Paybyrd Office App', pt: 'Paybyrd Office App' },
@@ -279,13 +324,16 @@ window.SITE_DATA = {
             links: { website: '', github: '' }
         },
 
-        // 6. Miradouros
+        // 6. Miradouros (no image yet — uses .cover-civic typographic fallback)
         {
             id: 'miradouros',
             category: 'research',
             coverClass: 'cover-civic',
             mark: 'Miradouros',
+            thumb: '',
             image: '',
+            logo: '',
+            gallery: [],
             year: '2022–2025',
             badge: { en: 'Accessibility', pt: 'Acessibilidade' },
             title: { en: 'Miradouros — Urban Accessibility Guide', pt: 'Miradouros — Guia de Acessibilidade Urbana' },
@@ -322,7 +370,10 @@ window.SITE_DATA = {
             category: 'research',
             coverClass: 'cover-culture',
             mark: 'Brasil no Mundo',
-            image: '',
+            thumb: './assets/img/portfolio/obrasilnomundo.png',
+            image: './assets/img/portfolio/obrasilnomundo.png',
+            logo: '',
+            gallery: [],
             year: '2021–2025',
             badge: { en: 'Diaspora & Web', pt: 'Diáspora e Web' },
             title: { en: 'O Brasil no Mundo', pt: 'O Brasil no Mundo' },
@@ -359,7 +410,12 @@ window.SITE_DATA = {
             category: 'ar',
             coverClass: 'cover-ar',
             mark: 'Varilux AR',
-            image: '',
+            thumb: './assets/img/essilorthumb.jpg',
+            image: './assets/img/portfolio/essilorvarilux.png',
+            logo: '',
+            gallery: [
+                { src: './assets/img/essilor/essilor.jpg', alt: { en: 'Essilor Varilux AR showcase', pt: 'Demonstração RA Essilor Varilux' } }
+            ],
             year: '2018',
             badge: { en: 'AR + Print', pt: 'RA + Impresso' },
             title: { en: 'Essilor Varilux — AR Showcase', pt: 'Essilor Varilux — Apresentação em RA' },
@@ -396,7 +452,16 @@ window.SITE_DATA = {
             category: 'ar',
             coverClass: 'cover-ar',
             mark: 'ensin.AR',
-            image: '',
+            thumb: './assets/img/ensinarthumb.jpg',
+            image: './assets/img/portfolio/ensinar.png',
+            logo: './assets/img/ensinar/ensinar-logo.png',
+            gallery: [
+                { src: './assets/img/ensinar/happylearn.jpg', alt: { en: 'ensin.AR learning concept', pt: 'Conceito de aprendizagem ensin.AR' } },
+                { src: './assets/img/ensinar/landsmall.png', alt: { en: 'ensin.AR landing page', pt: 'Landing page ensin.AR' } },
+                { src: './assets/img/ensinar/learning.jpg', alt: { en: 'ensin.AR learning session', pt: 'Sessão de aprendizagem ensin.AR' } }
+                // 34.3 MB GIF — convert to compressed MP4/WebM before enabling:
+                // , { src: './assets/img/ensinar/test.gif', alt: { en: 'ensin.AR demo animation', pt: 'Animação de demonstração ensin.AR' } }
+            ],
             year: '2018',
             badge: { en: 'Hackathon', pt: 'Hackathon' },
             title: { en: 'ensin.AR — Education Hackathon', pt: 'ensin.AR — Hackathon de Educação' },
@@ -433,7 +498,16 @@ window.SITE_DATA = {
             category: 'ar',
             coverClass: 'cover-innovation',
             mark: 'GroundBreaker',
-            image: '',
+            thumb: './assets/img/groundbreakerthumb.jpg',
+            image: './assets/img/portfolio/groundbreaker.png',
+            logo: '',
+            gallery: [
+                { src: './assets/img/groundbreaker/gbk1.png', alt: { en: 'GroundBreaker screen 1', pt: 'Ecrã GroundBreaker 1' } },
+                { src: './assets/img/groundbreaker/gbk2.png', alt: { en: 'GroundBreaker screen 2', pt: 'Ecrã GroundBreaker 2' } },
+                { src: './assets/img/groundbreaker/gbk3.png', alt: { en: 'GroundBreaker screen 3', pt: 'Ecrã GroundBreaker 3' } },
+                { src: './assets/img/groundbreaker/gbk4.png', alt: { en: 'GroundBreaker screen 4', pt: 'Ecrã GroundBreaker 4' } },
+                { src: './assets/img/groundbreaker/gbk5.png', alt: { en: 'GroundBreaker screen 5', pt: 'Ecrã GroundBreaker 5' } }
+            ],
             year: '2018',
             badge: { en: 'Open Innovation', pt: 'Inovação Aberta' },
             title: { en: 'GroundBreaker — Gamified Innovation', pt: 'GroundBreaker — Inovação Gamificada' },
@@ -470,7 +544,24 @@ window.SITE_DATA = {
             category: 'mobile',
             coverClass: 'cover-mobile',
             mark: 'Seguro Auto',
-            image: '',
+            thumb: './assets/img/seguroautothumb.jpg',
+            image: './assets/img/portfolio/seguroauto.png',
+            logo: '',
+            gallery: [
+                { src: './assets/img/seguroauto/app.jpg', alt: { en: 'Seguro Auto app interface', pt: 'Interface da app Seguro Auto' } },
+                { src: './assets/img/seguroauto/seguro.png', alt: { en: 'Seguro Auto overview', pt: 'Visão geral Seguro Auto' } },
+                { src: './assets/img/seguroauto/perfil.png', alt: { en: 'Seguro Auto user profile screen', pt: 'Ecrã de perfil Seguro Auto' } },
+                { src: './assets/img/seguroauto/playstore.jpg', alt: { en: 'Seguro Auto Play Store listing', pt: 'Página Play Store Seguro Auto' } },
+                { src: './assets/img/seguroauto/interviews.jpeg', alt: { en: 'User interviews documentation', pt: 'Registo de entrevistas com utilizadores' } },
+                { src: './assets/img/seguroauto/insightcards.png', alt: { en: 'Research insight cards', pt: 'Cartões de insights de investigação' } },
+                { src: './assets/img/seguroauto/buildingpersonas.jpeg', alt: { en: 'Building personas workshop', pt: 'Oficina de construção de personas' } },
+                { src: './assets/img/seguroauto/personas.png', alt: { en: 'Synthesized personas', pt: 'Personas sintetizadas' } },
+                { src: './assets/img/seguroauto/nhw.jpeg', alt: { en: 'Research workshop session', pt: 'Sessão de investigação e workshop' } },
+                { src: './assets/img/seguroauto/planningpoker.jpeg', alt: { en: 'Planning poker estimation session', pt: 'Sessão de planning poker' } },
+                { src: './assets/img/seguroauto/planningpokergame.jpeg', alt: { en: 'Planning poker game artifacts', pt: 'Artefactos de planning poker' } },
+                { src: './assets/img/seguroauto/sprints.png', alt: { en: 'Sprint planning overview', pt: 'Planeamento de sprints' } },
+                { src: './assets/img/seguroauto/test.jpeg', alt: { en: 'Usability testing session', pt: 'Sessão de testes de usabilidade' } }
+            ],
             year: '2018–2019',
             badge: { en: 'Mobile Safety', pt: 'Segurança Móvel' },
             title: { en: 'Seguro Auto — Driver Safety App', pt: 'Seguro Auto — App de Segurança' },
@@ -507,7 +598,10 @@ window.SITE_DATA = {
             category: 'web',
             coverClass: 'cover-culture',
             mark: 'DanceSphere',
-            image: '',
+            thumb: './assets/img/portfolio/dancesphere.png',
+            image: './assets/img/portfolio/dancesphere.png',
+            logo: '',
+            gallery: [],
             year: '2023–2026',
             badge: { en: 'Community App', pt: 'Comunidade' },
             title: { en: 'DanceSphere', pt: 'DanceSphere' },

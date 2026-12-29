@@ -3,8 +3,10 @@
  * Zero-dependency SPA-like enhancements for GitHub Pages:
  *   - Client-side EN/PT i18n (persisted via ?lang= and localStorage)
  *   - Light/Dark theme switcher
+ *   - Hero background crossfade slideshow (./assets/img/hero0..hero5.jpg)
  *   - Dynamic rendering from js/data.js (no duplicate HTML files)
- *   - Accessible <dialog> case-study modal with #project=<id> deep-linking
+ *   - Accessible <dialog> case-study modal with galleries, logos & #project=<id> deep-linking
+ *   - Accessible fullscreen lightbox for gallery images
  *   - 1-click Copy BibTeX & Copy Email
  *   - Safe mailto fallback (or optional Formspree endpoint)
  */
@@ -15,7 +17,14 @@
         lang: detectInitialLanguage(),
         filter: 'all',
         activeProjectId: null,
-        lastTrigger: null
+        lastTrigger: null,
+        heroIndex: 0,
+        heroPaused: false,
+        heroTimer: null,
+        heroSlides: [],
+        lightboxItems: [],
+        lightboxIndex: 0,
+        lightboxTrigger: null
     };
 
     const $ = (sel, root = document) => root.querySelector(sel);
@@ -63,6 +72,159 @@
             node.append(typeof child === 'string' ? document.createTextNode(child) : child);
         }
         return node;
+    }
+
+    /* ---------- STATIC IMAGE FALLBACKS ---------- */
+    function initStaticAssetFallbacks() {
+        const logoImg = $('#brand-logo');
+        if (logoImg) {
+            const handleLogoFail = () => {
+                const parent = logoImg.parentElement;
+                logoImg.remove();
+                if (parent) parent.textContent = 'RA';
+            };
+            logoImg.addEventListener('error', handleLogoFail);
+            if (logoImg.complete && logoImg.naturalWidth === 0) handleLogoFail();
+        }
+
+        const avatarImg = $('#hero-avatar');
+        const avatarFallback = $('#hero-avatar-fallback');
+        if (avatarImg && avatarFallback) {
+            const handleAvatarFail = () => {
+                avatarImg.hidden = true;
+                avatarFallback.hidden = false;
+            };
+            avatarImg.addEventListener('error', handleAvatarFail);
+            if (avatarImg.complete && avatarImg.naturalWidth === 0) handleAvatarFail();
+        }
+
+        const qrImg = $('#contact-qr-img');
+        const qrBox = $('#contact-qr-box');
+        if (qrImg && qrBox) {
+            const handleQrFail = () => { qrBox.hidden = true; };
+            qrImg.addEventListener('error', handleQrFail);
+            if (qrImg.complete && qrImg.naturalWidth === 0) handleQrFail();
+        }
+    }
+
+    /* ---------- HERO SLIDESHOW ---------- */
+    function updateHeroControls() {
+        const controls = $('#hero-controls');
+        const dotsWrap = $('#hero-dots');
+        const pauseBtn = $('#hero-pause-btn');
+        if (!controls || !dotsWrap || !pauseBtn) return;
+
+        if (STATE.heroSlides.length <= 1) {
+            controls.hidden = true;
+            return;
+        }
+
+        controls.hidden = false;
+        dotsWrap.innerHTML = '';
+        STATE.heroSlides.forEach((_, idx) => {
+            const active = idx === STATE.heroIndex;
+            dotsWrap.append(
+                el('button', {
+                    type: 'button',
+                    className: `hero-dot${active ? ' active' : ''}`,
+                    'aria-pressed': String(active),
+                    'aria-label': `${t('a11y.heroGoTo')} ${idx + 1}`,
+                    onclick: () => goToHeroSlide(idx)
+                })
+            );
+        });
+
+        pauseBtn.setAttribute('aria-pressed', String(STATE.heroPaused));
+        pauseBtn.setAttribute('aria-label', STATE.heroPaused ? t('a11y.heroPlay') : t('a11y.heroPause'));
+        pauseBtn.innerHTML = STATE.heroPaused ? '&#9654;' : '&#10074;&#10074;';
+    }
+
+    function goToHeroSlide(index) {
+        if (!STATE.heroSlides.length) return;
+        const nextIdx = (index + STATE.heroSlides.length) % STATE.heroSlides.length;
+        STATE.heroSlides.forEach((img, idx) => {
+            img.classList.toggle('active', idx === nextIdx);
+        });
+        STATE.heroIndex = nextIdx;
+        updateHeroControls();
+    }
+
+    function stopHeroTimer() {
+        if (STATE.heroTimer) {
+            clearInterval(STATE.heroTimer);
+            STATE.heroTimer = null;
+        }
+    }
+
+    function startHeroTimer() {
+        stopHeroTimer();
+        if (STATE.heroPaused || STATE.heroSlides.length <= 1 || document.hidden) return;
+        const interval = window.SITE_DATA.config.heroIntervalMs || 6500;
+        STATE.heroTimer = setInterval(() => {
+            goToHeroSlide(STATE.heroIndex + 1);
+        }, interval);
+    }
+
+    function initHeroSlider() {
+        const backdrop = $('#hero-backdrop');
+        const sources = window.SITE_DATA.config.heroImages || [];
+        if (!backdrop || !sources.length) return;
+
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        STATE.heroPaused = Boolean(reducedMotion);
+
+        // Reuse the eager-rendered hero0.jpg element to avoid a flash on first paint
+        const existingFirst = $('img.hero-slide', backdrop);
+        STATE.heroSlides = [];
+
+        sources.forEach((src, idx) => {
+            let img;
+            if (idx === 0 && existingFirst) {
+                img = existingFirst;
+                img.src = src;
+            } else {
+                img = el('img', {
+                    src,
+                    alt: '',
+                    className: `hero-slide${idx === 0 ? ' active' : ''}`,
+                    loading: 'lazy',
+                    decoding: 'async'
+                });
+                backdrop.append(img);
+            }
+
+            img.addEventListener('error', () => {
+                const pos = STATE.heroSlides.indexOf(img);
+                if (pos !== -1) {
+                    STATE.heroSlides.splice(pos, 1);
+                    img.remove();
+                    if (STATE.heroSlides.length) {
+                        STATE.heroIndex = STATE.heroIndex % STATE.heroSlides.length;
+                        goToHeroSlide(STATE.heroIndex);
+                    } else {
+                        updateHeroControls();
+                        stopHeroTimer();
+                    }
+                }
+            });
+
+            STATE.heroSlides.push(img);
+        });
+
+        $('#hero-pause-btn')?.addEventListener('click', () => {
+            STATE.heroPaused = !STATE.heroPaused;
+            updateHeroControls();
+            if (STATE.heroPaused) stopHeroTimer();
+            else startHeroTimer();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopHeroTimer();
+            else startHeroTimer();
+        });
+
+        updateHeroControls();
+        startHeroTimer();
     }
 
     /* ---------- THEME ---------- */
@@ -115,6 +277,11 @@
                 ? t('contact.formHintEndpoint')
                 : t('contact.formHint');
         }
+
+        const qrImg = $('#contact-qr-img');
+        if (qrImg) qrImg.alt = t('contact.qrLabel');
+
+        updateHeroControls();
     }
 
     function setLanguage(lang) {
@@ -132,6 +299,11 @@
         if (STATE.activeProjectId) {
             const modal = $('#project-modal');
             if (modal?.open) populateModal(STATE.activeProjectId);
+        }
+
+        const lb = $('#lightbox-modal');
+        if (lb?.open && STATE.lightboxItems.length) {
+            renderLightboxFrame();
         }
     }
 
@@ -188,22 +360,20 @@
         });
     }
 
-    function createCoverNode(project, isModal = false) {
-        if (isModal) {
-            const wrapper = el('div', { className: `modal-visual ${project.coverClass}` });
-            if (project.image) {
-                const img = el('img', { src: project.image, alt: loc(project.title), loading: 'lazy' });
-                img.addEventListener('error', () => img.remove());
-                wrapper.append(img);
-            }
-            wrapper.append(el('span', { textContent: project.mark || loc(project.title) }));
-            return wrapper;
-        }
-
-        const cover = el('div', { className: `project-cover ${project.coverClass}` });
-        if (project.image) {
-            const img = el('img', { src: project.image, alt: loc(project.title), loading: 'lazy' });
-            img.addEventListener('error', () => img.remove());
+    function createCoverNode(project) {
+        const cardImgSrc = project.thumb || project.image;
+        const cover = el('div', { className: `project-cover ${project.coverClass}${cardImgSrc ? ' has-image' : ''}` });
+        if (cardImgSrc) {
+            const img = el('img', {
+                src: cardImgSrc,
+                alt: loc(project.title),
+                loading: 'lazy',
+                decoding: 'async'
+            });
+            img.addEventListener('error', () => {
+                img.remove();
+                cover.classList.remove('has-image');
+            });
             cover.append(img);
         }
         cover.append(
@@ -259,7 +429,7 @@
 
             grid.append(
                 el('article', { className: 'project-card' }, [
-                    createCoverNode(project, false),
+                    createCoverNode(project),
                     el('div', { className: 'project-body' }, [
                         el('h3', { textContent: loc(project.title) }),
                         el('p', { textContent: loc(project.shortDesc) }),
@@ -387,6 +557,69 @@
         renderCV();
     }
 
+    /* ---------- LIGHTBOX ---------- */
+    function renderLightboxFrame() {
+        const item = STATE.lightboxItems[STATE.lightboxIndex];
+        if (!item) return;
+
+        const img = $('#lightbox-img');
+        const cap = $('#lightbox-caption');
+        const counter = $('#lightbox-counter');
+        const prevBtn = $('#lightbox-prev');
+        const nextBtn = $('#lightbox-next');
+
+        const label = loc(item.alt) || '';
+        img.src = item.src;
+        img.alt = label;
+        cap.textContent = label;
+        counter.textContent = `${STATE.lightboxIndex + 1} / ${STATE.lightboxItems.length}`;
+
+        const multi = STATE.lightboxItems.length > 1;
+        prevBtn.hidden = !multi;
+        nextBtn.hidden = !multi;
+    }
+
+    function openLightbox(items, startIndex, trigger = null) {
+        const lb = $('#lightbox-modal');
+        if (!lb || typeof lb.showModal !== 'function' || !items?.length) return;
+
+        STATE.lightboxItems = items;
+        STATE.lightboxIndex = startIndex;
+        STATE.lightboxTrigger = trigger;
+        renderLightboxFrame();
+        if (!lb.open) lb.showModal();
+        $('#lightbox-close')?.focus();
+    }
+
+    function stepLightbox(delta) {
+        if (!STATE.lightboxItems.length) return;
+        STATE.lightboxIndex = (STATE.lightboxIndex + delta + STATE.lightboxItems.length) % STATE.lightboxItems.length;
+        renderLightboxFrame();
+    }
+
+    function initLightbox() {
+        const lb = $('#lightbox-modal');
+        if (!lb) return;
+
+        $('#lightbox-close')?.addEventListener('click', () => lb.close());
+        $('#lightbox-prev')?.addEventListener('click', () => stepLightbox(-1));
+        $('#lightbox-next')?.addEventListener('click', () => stepLightbox(1));
+
+        lb.addEventListener('click', (e) => {
+            if (e.target === lb) lb.close();
+        });
+
+        lb.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
+        });
+
+        lb.addEventListener('close', () => {
+            $('#lightbox-img').src = '';
+            STATE.lightboxTrigger?.focus?.();
+        });
+    }
+
     /* ---------- PROJECT MODAL & DEEP-LINKING ---------- */
     function populateModal(projectId) {
         const project = window.SITE_DATA.projects.find(p => p.id === projectId);
@@ -397,15 +630,40 @@
         $('#modal-title').textContent = loc(project.title);
         $('#modal-summary').textContent = loc(project.shortDesc);
 
+        const visualSrc = project.image || project.thumb;
         const visual = $('#modal-visual');
-        visual.className = `modal-visual ${project.coverClass}`;
+        visual.className = `modal-visual ${project.coverClass}${visualSrc ? ' has-image' : ''}`;
         visual.innerHTML = '';
-        if (project.image) {
-            const img = el('img', { src: project.image, alt: loc(project.title) });
-            img.addEventListener('error', () => img.remove());
+        if (visualSrc) {
+            const img = el('img', {
+                src: visualSrc,
+                alt: loc(project.title),
+                decoding: 'async'
+            });
+            img.addEventListener('error', () => {
+                img.remove();
+                visual.classList.remove('has-image');
+            });
             visual.append(img);
         }
         visual.append(el('span', { textContent: project.mark || loc(project.title) }));
+
+        const logoWrap = $('#modal-logo-wrap');
+        logoWrap.innerHTML = '';
+        if (project.logo) {
+            const logoImg = el('img', {
+                src: project.logo,
+                alt: `${loc(project.title)} logo`,
+                className: 'modal-project-logo',
+                loading: 'lazy',
+                decoding: 'async'
+            });
+            logoImg.addEventListener('error', () => { logoWrap.hidden = true; });
+            logoWrap.append(logoImg);
+            logoWrap.hidden = false;
+        } else {
+            logoWrap.hidden = true;
+        }
 
         const details = $('#modal-details');
         details.innerHTML = '';
@@ -425,6 +683,44 @@
                 ])
             );
         });
+
+        const galleryWrap = $('#modal-gallery-wrap');
+        const galleryEl = $('#modal-gallery');
+        galleryEl.innerHTML = '';
+        const rawGallery = Array.isArray(project.gallery) ? project.gallery : [];
+        const liveGallery = [...rawGallery];
+
+        if (liveGallery.length) {
+            galleryWrap.hidden = false;
+            liveGallery.forEach((item) => {
+                const label = loc(item.alt) || loc(project.title);
+                const btn = el('button', {
+                    type: 'button',
+                    className: 'gallery-thumb-btn',
+                    'aria-label': `${t('modal.openImage')}: ${label}`,
+                    onclick: (e) => {
+                        const idx = liveGallery.indexOf(item);
+                        if (idx !== -1) openLightbox(liveGallery, idx, e.currentTarget);
+                    }
+                });
+                const img = el('img', {
+                    src: item.src,
+                    alt: label,
+                    loading: 'lazy',
+                    decoding: 'async'
+                });
+                img.addEventListener('error', () => {
+                    const idx = liveGallery.indexOf(item);
+                    if (idx !== -1) liveGallery.splice(idx, 1);
+                    btn.remove();
+                    if (!liveGallery.length) galleryWrap.hidden = true;
+                });
+                btn.append(img);
+                galleryEl.append(btn);
+            });
+        } else {
+            galleryWrap.hidden = true;
+        }
 
         const tags = $('#modal-tags');
         tags.innerHTML = '';
@@ -477,6 +773,7 @@
         if (idx === -1) return;
         const next = list[(idx + delta + list.length) % list.length];
         populateModal(next.id);
+        $('#project-modal').scrollTop = 0;
         window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}#project=${next.id}`);
     }
 
@@ -653,9 +950,12 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         initTheme();
+        initStaticAssetFallbacks();
         applyStaticTranslations();
         renderAll();
+        initHeroSlider();
         initNavAndUtilities();
+        initLightbox();
         initModal();
         initContactForm();
     });
