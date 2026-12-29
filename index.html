@@ -5,10 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Renato Braga de Andrade — PhD Researcher in Digital Media &amp; AI</title>
     <meta name="description" content="Personal academic portfolio and CV of Renato Braga de Andrade — PhD Student in Digital Media at NOVA FCSH, researching AI in recruitment and immigrant equity in Portugal, and Trust &amp; Safety Analyst in Lisbon.">
+
+    <!-- Favicons & Touch Icons -->
+    <link rel="icon" type="image/png" href="./assets/img/favicon.png">
+    <link rel="icon" type="image/png" href="./assets/img/faviconHigh.png">
+    <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon-iphone.png">
+    <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon-iphone-retina.png">
+    <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon-ipad.png">
+    <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon-ipad-retina.png">
+
+    <!-- Open Graph / Social Share Preview -->
     <meta property="og:type" content="profile">
     <meta property="og:title" content="Renato Braga de Andrade — PhD Researcher in Digital Media &amp; AI">
     <meta property="og:description" content="Academic research, publications, service design, and digital media projects spanning Portugal, Brazil, and Ireland.">
     <meta property="og:url" content="https://rbdeandrade.github.io/renatobraga/">
+    <meta property="og:image" content="https://rbdeandrade.github.io/renatobraga/assets/img/gitmediapreview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://rbdeandrade.github.io/renatobraga/assets/img/gitmediapreview.png">
+
     <link rel="canonical" href="https://rbdeandrade.github.io/renatobraga/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +35,7 @@
         "@type": "Person",
         "name": "Renato Braga de Andrade",
         "url": "https://rbdeandrade.github.io/renatobraga/",
+        "image": "https://rbdeandrade.github.io/renatobraga/assets/img/renato.jpg",
         "email": "mailto:rbdeandrade@gmail.com",
         "jobTitle": "PhD Student in Digital Media & Trust & Safety Analyst",
         "homeLocation": {
@@ -59,7 +74,9 @@
     <header class="site-header" id="top">
         <nav class="nav" aria-label="Main navigation" data-i18n-aria="a11y.mainNav">
             <a class="nav-brand" href="#top" aria-label="Renato Braga de Andrade — Home">
-                <span class="brand-monogram" aria-hidden="true">RA</span>
+                <span class="brand-monogram" aria-hidden="true">
+                    <img src="./assets/img/logo.svg" alt="" class="brand-logo" id="brand-logo" decoding="async">
+                </span>
                 <span class="brand-name">Renato Braga</span>
             </a>
 
@@ -89,57 +106,68 @@
     </header>
 
     <main id="main-content">
-        <!-- HERO -->
+        <!-- HERO (crossfades ./assets/img/hero0.jpg .. hero5.jpg via app.js) -->
         <section class="hero" aria-labelledby="hero-title">
-            <div class="container hero-grid">
-                <div class="hero-copy">
-                    <p class="eyebrow" data-i18n="hero.eyebrow">PhD Researcher &middot; Digital Media &middot; Lisbon, Portugal</p>
-                    <h1 id="hero-title">Renato Braga de Andrade</h1>
-                    <p class="hero-tagline" data-i18n="hero.tagline">
-                        Investigating how AI-driven recruitment systems reshape hiring equity and immigrant experiences in Portugal — bridging Trust &amp; Safety practice, participatory research, and human-centered service design.
-                    </p>
-                    <div class="hero-affiliations">
-                        <span class="pill" data-i18n="hero.affilPhd">NOVA FCSH &middot; PhD in Digital Media (2025&ndash;2029)</span>
-                        <span class="pill" data-i18n="hero.affilRole">Accenture &middot; Trust &amp; Safety Analyst</span>
+            <div class="hero-backdrop no-print" id="hero-backdrop" aria-hidden="true">
+                <img src="./assets/img/hero0.jpg" alt="" class="hero-slide active" decoding="async" fetchpriority="high">
+            </div>
+            <div class="hero-scrim no-print" aria-hidden="true"></div>
+
+            <div class="container hero-inner">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <p class="eyebrow" data-i18n="hero.eyebrow">PhD Researcher &middot; Digital Media &middot; Lisbon, Portugal</p>
+                        <h1 id="hero-title">Renato Braga de Andrade</h1>
+                        <p class="hero-tagline" data-i18n="hero.tagline">
+                            Investigating how AI-driven recruitment systems reshape hiring equity and immigrant experiences in Portugal — bridging Trust &amp; Safety practice, participatory research, and human-centered service design.
+                        </p>
+                        <div class="hero-affiliations">
+                            <span class="pill" data-i18n="hero.affilPhd">NOVA FCSH &middot; PhD in Digital Media (2025&ndash;2029)</span>
+                            <span class="pill" data-i18n="hero.affilRole">Accenture &middot; Trust &amp; Safety Analyst</span>
+                        </div>
+                        <div class="hero-actions">
+                            <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">Explore Projects</a>
+                            <a href="#publications" class="btn btn-outline" data-i18n="hero.ctaPubs">Publications &amp; Talks</a>
+                            <button type="button" class="btn btn-ghost" id="print-cv-btn" data-i18n="hero.ctaPrint">Print / Save CV</button>
+                        </div>
                     </div>
-                    <div class="hero-actions">
-                        <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">Explore Projects</a>
-                        <a href="#publications" class="btn btn-outline" data-i18n="hero.ctaPubs">Publications &amp; Talks</a>
-                        <button type="button" class="btn btn-ghost" id="print-cv-btn" data-i18n="hero.ctaPrint">Print / Save CV</button>
-                    </div>
+
+                    <aside class="hero-card" aria-label="Academic identifiers" data-i18n-aria="a11y.identifiers">
+                        <div class="avatar-block">
+                            <img src="./assets/img/renato.jpg" alt="Renato Braga de Andrade" id="hero-avatar" decoding="async">
+                            <span class="avatar-initials" id="hero-avatar-fallback" aria-hidden="true" hidden>RB</span>
+                        </div>
+                        <p class="hero-card-label" data-i18n="hero.cardLabel">Academic Profile</p>
+                        <dl class="id-list">
+                            <div>
+                                <dt>ORCID</dt>
+                                <dd><a href="https://orcid.org/0000-0002-9973-2724" target="_blank" rel="noopener noreferrer">0000-0002-9973-2724</a></dd>
+                            </div>
+                            <div>
+                                <dt>Ci&ecirc;ncia Vitae</dt>
+                                <dd><a href="https://www.cienciavitae.pt/pt/4D18-3D7B-772A" target="_blank" rel="noopener noreferrer">4D18-3D7B-772A</a></dd>
+                            </div>
+                            <div>
+                                <dt data-i18n="hero.basedIn">Based in</dt>
+                                <dd data-i18n="hero.location">Lisbon, Portugal</dd>
+                            </div>
+                            <div>
+                                <dt data-i18n="hero.languagesLabel">Languages</dt>
+                                <dd data-i18n="hero.languagesValue">PT &middot; EN (C1) &middot; ES</dd>
+                            </div>
+                        </dl>
+                        <div class="hero-card-links">
+                            <a href="https://www.linkedin.com/in/rbdeandrade/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                            <a href="https://github.com/rbdeandrade" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <a href="https://drawdesign.studio/" target="_blank" rel="noopener noreferrer">Draw Design Studio</a>
+                        </div>
+                    </aside>
                 </div>
 
-                <aside class="hero-card" aria-label="Academic identifiers" data-i18n-aria="a11y.identifiers">
-                    <div class="avatar-block" aria-hidden="true">
-                        <!-- Optional: place your headshot at ./img/avatar.jpg and uncomment the img tag below -->
-                        <!-- <img src="./img/avatar.jpg" alt="Renato Braga de Andrade"> -->
-                        <span class="avatar-initials">RB</span>
-                    </div>
-                    <p class="hero-card-label" data-i18n="hero.cardLabel">Academic Profile</p>
-                    <dl class="id-list">
-                        <div>
-                            <dt>ORCID</dt>
-                            <dd><a href="https://orcid.org/0000-0002-9973-2724" target="_blank" rel="noopener noreferrer">0000-0002-9973-2724</a></dd>
-                        </div>
-                        <div>
-                            <dt>Ci&ecirc;ncia Vitae</dt>
-                            <dd><a href="https://www.cienciavitae.pt/pt/4D18-3D7B-772A" target="_blank" rel="noopener noreferrer">4D18-3D7B-772A</a></dd>
-                        </div>
-                        <div>
-                            <dt data-i18n="hero.basedIn">Based in</dt>
-                            <dd data-i18n="hero.location">Lisbon, Portugal</dd>
-                        </div>
-                        <div>
-                            <dt data-i18n="hero.languagesLabel">Languages</dt>
-                            <dd data-i18n="hero.languagesValue">PT &middot; EN (C1) &middot; ES</dd>
-                        </div>
-                    </dl>
-                    <div class="hero-card-links">
-                        <a href="https://www.linkedin.com/in/rbdeandrade/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://github.com/rbdeandrade" target="_blank" rel="noopener noreferrer">GitHub</a>
-                        <a href="https://drawdesign.studio/" target="_blank" rel="noopener noreferrer">Draw Design Studio</a>
-                    </div>
-                </aside>
+                <div class="hero-controls no-print" id="hero-controls" role="group" aria-label="Hero background slides" data-i18n-aria="a11y.heroSlides" hidden>
+                    <div class="hero-dots" id="hero-dots"></div>
+                    <button type="button" class="hero-pause-btn" id="hero-pause-btn" aria-pressed="false" aria-label="Pause background slideshow" data-i18n-aria="a11y.heroPause">&#10074;&#10074;</button>
+                </div>
             </div>
         </section>
 
@@ -264,6 +292,16 @@
                             <a href="https://drawdesign.studio/" target="_blank" rel="noopener noreferrer" class="profile-link">Draw Design Studio &rarr;</a>
                         </div>
 
+                        <div class="contact-qr-card" id="contact-qr-box">
+                            <div class="qr-frame">
+                                <img src="./assets/img/qr-code.svg" alt="QR code" id="contact-qr-img" loading="lazy" decoding="async">
+                            </div>
+                            <div>
+                                <span class="contact-label" data-i18n="contact.qrLabel">QR Code</span>
+                                <p class="qr-note" data-i18n="contact.qrNote">Scan for quick mobile access.</p>
+                            </div>
+                        </div>
+
                         <p class="disclaimer" data-i18n="contact.disclaimer">
                             Views, projects, and doctoral research presented on this website are strictly personal and independent academic work.
                         </p>
@@ -317,8 +355,13 @@
             <button type="button" class="modal-close" id="modal-close" aria-label="Close project details" data-i18n-aria="a11y.closeModal">&times;</button>
         </div>
         <div id="modal-visual" class="modal-visual"></div>
+        <div id="modal-logo-wrap" class="modal-project-logo-wrap" hidden></div>
         <p id="modal-summary" class="modal-summary"></p>
         <div id="modal-details" class="modal-details"></div>
+        <div id="modal-gallery-wrap" class="modal-gallery-wrap" hidden>
+            <h3 class="modal-gallery-heading" data-i18n="modal.gallery">Gallery &amp; Documentation</h3>
+            <div id="modal-gallery" class="modal-gallery"></div>
+        </div>
         <div class="modal-tags" id="modal-tags"></div>
         <div class="modal-footer">
             <div class="modal-links" id="modal-links"></div>
@@ -326,6 +369,22 @@
                 <button type="button" class="btn btn-outline btn-sm" id="modal-prev" data-i18n="modal.prev">&larr; Previous</button>
                 <button type="button" class="btn btn-outline btn-sm" id="modal-next" data-i18n="modal.next">Next &rarr;</button>
             </div>
+        </div>
+    </dialog>
+
+    <!-- Fullscreen Gallery Lightbox -->
+    <dialog id="lightbox-modal" class="lightbox-modal" aria-label="Image preview" data-i18n-aria="a11y.lightboxLabel">
+        <div class="lightbox-toolbar">
+            <span id="lightbox-counter" class="lightbox-counter"></span>
+            <button type="button" class="modal-close" id="lightbox-close" aria-label="Close image preview" data-i18n-aria="a11y.lightboxClose">&times;</button>
+        </div>
+        <div class="lightbox-stage">
+            <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image" data-i18n-aria="a11y.lightboxPrev">&lsaquo;</button>
+            <figure class="lightbox-figure">
+                <img id="lightbox-img" src="" alt="">
+                <figcaption id="lightbox-caption"></figcaption>
+            </figure>
+            <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image" data-i18n-aria="a11y.lightboxNext">&rsaquo;</button>
         </div>
     </dialog>
 
