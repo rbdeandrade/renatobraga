@@ -114,10 +114,11 @@ window.SITE_DATA = {
             category: 'research',
             coverClass: 'cover-civic',
             mark: 'C.A.I.S.',
-            thumb: '',
-            image: '',
+            thumb: './assets/img/projectcais/projectcais1.png',
+            image: './assets/img/projectcais/projectcais1.png',
             logo: '',
-            gallery: [],
+            gallery: [{ src: './assets/img/projectcais/projectcais1.png', alt: { en: 'Project C.A.I.S. image 1', pt: 'Imagem do Projeto C.A.I.S. 1' } },
+                { src: './assets/img/projectcais/projectcais2.png', alt: { en: 'Project C.A.I.S. image 2', pt: 'Imagem do Projeto C.A.I.S. 2' } }],
             year: '2025–2026',
             badge: { en: 'Doctoral Research', pt: 'Investigação Doutoral' },
             title: { en: 'Project C.A.I.S.', pt: 'Projeto C.A.I.S.' },
@@ -250,10 +251,11 @@ window.SITE_DATA = {
             category: 'research',
             coverClass: 'cover-culture',
             mark: 'Encontra Cultura',
-            thumb: '',
-            image: '',
+            thumb: './assets/img/encontracultura/encontracultura1.png',
+            image: './assets/img/encontracultura/encontracultura1.png',
             logo: '',
-            gallery: [],
+            gallery: [{ src: './assets/img/encontracultura/encontracultura1.png', alt: { en: 'Encontra Cultura image 1', pt: 'Imagem do Encontra Cultura 1' } },
+                { src: './assets/img/encontracultura/encontracultura2.png', alt: { en: 'Encontra Cultura image 2', pt: 'Imagem do Encontra Cultura 2' } }],
             year: '2023–2026',
             badge: { en: 'Cultural Platform', pt: 'Plataforma Cultural' },
             title: { en: 'Encontra Cultura', pt: 'Encontra Cultura' },
@@ -784,7 +786,15 @@ window.SITE_DATA = {
     ],
 
     awards: [
-        { en: 'Finalist — EDP University Challenge (2019), Portugal', pt: 'Finalista — EDP University Challenge (2019), Portugal' },
+        { 
+            en: 'Finalist — EDP University Challenge (2019), Portugal',
+            pt: 'Finalista — EDP University Challenge (2019), Portugal',
+            image: './assets/img/edpvision/edpfinalist.jpg',
+            imageAlt: {
+                en: 'Finalist — EDP University Challenge (2019), Portugal',
+                pt: 'Finalista — EDP University Challenge (2019), Portugal'
+            }
+        },
         {
             en: '1st Place — Race Party MEPRO (2019), University of Minho',
             pt: '1.º Lugar — Race Party MEPRO (2019), Universidade do Minho',
