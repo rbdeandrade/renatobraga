@@ -785,8 +785,24 @@ window.SITE_DATA = {
 
     awards: [
         { en: 'Finalist — EDP University Challenge (2019), Portugal', pt: 'Finalista — EDP University Challenge (2019), Portugal' },
-        { en: '1st Place — Race Party MEPRO (2019), University of Minho', pt: '1.º Lugar — Race Party MEPRO (2019), Universidade do Minho' },
-        { en: 'Gold & Silver Honor Certifications (Menção Honrosa) — UniCarioca, Brazil', pt: 'Certificações Ouro e Prata de Menção Honrosa — UniCarioca, Brasil' },
+        {
+            en: '1st Place — Race Party MEPRO (2019), University of Minho',
+            pt: '1.º Lugar — Race Party MEPRO (2019), Universidade do Minho',
+            image: './assets/img/cars.jpg',
+            imageAlt: {
+                en: '1st Place — Race Party MEPRO (2019), University of Minho',
+                pt: '1.º Lugar — Race Party MEPRO (2019), Universidade do Minho'
+            }
+        },
+        {
+            en: 'Gold & Silver Honor Certifications (Menção Honrosa) — UniCarioca, Brazil',
+            pt: 'Certificações Ouro e Prata de Menção Honrosa — UniCarioca, Brasil',
+            image: './assets/img/pqiouro.jpg',
+            imageAlt: {
+                en: 'Gold & Silver Honor Certifications (Menção Honrosa) — UniCarioca, Brazil',
+                pt: 'Certificações Ouro e Prata de Menção Honrosa — UniCarioca, Brasil'
+            }
+        },
         { en: 'CAPES International Exchange Scholarship (2013–2014), Ireland', pt: 'Bolsa de Intercâmbio Internacional CAPES (2013–2014), Irlanda' }
     ],
 

@@ -6,7 +6,7 @@
  *   - Hero background crossfade slideshow (./assets/img/hero0..hero5.jpg)
  *   - Dynamic rendering from js/data.js (no duplicate HTML files)
  *   - Accessible <dialog> case-study modal with galleries, logos & #project=<id> deep-linking
- *   - Accessible fullscreen lightbox for gallery images
+ *   - Accessible fullscreen lightbox for gallery and award images
  *   - 1-click Copy BibTeX & Copy Email
  *   - Safe mailto fallback (or optional Formspree endpoint)
  */
@@ -77,7 +77,7 @@
     /* ---------- STATIC IMAGE FALLBACKS ---------- */
     function initStaticAssetFallbacks() {
         const logoImg = $('#brand-logo');
-        if (logoImg) {
+        if (logoImg && logoImg.tagName === 'IMG') {
             const handleLogoFail = () => {
                 const parent = logoImg.parentElement;
                 logoImg.remove();
@@ -526,7 +526,43 @@
         const awards = $('#awards-list');
         if (awards) {
             awards.innerHTML = '';
-            window.SITE_DATA.awards.forEach(a => awards.append(el('li', { textContent: loc(a) })));
+            window.SITE_DATA.awards.forEach(a => {
+                const awardText = loc(a);
+                const li = el('li', { className: a.image ? 'award-item' : undefined }, [
+                    el('div', { textContent: awardText })
+                ]);
+
+                if (a.image) {
+                    const altObj = a.imageAlt || a;
+                    const altText = loc(altObj) || awardText;
+                    const openLabel = `${t('cv.openAwardImage')}: ${altText}`;
+                    const thumbImg = el('img', {
+                        src: a.image,
+                        alt: altText,
+                        className: 'award-thumb',
+                        loading: 'lazy',
+                        decoding: 'async'
+                    });
+                    const thumbBtn = el('button', {
+                        type: 'button',
+                        className: 'award-thumb-btn',
+                        'aria-label': openLabel,
+                        title: t('cv.openAwardImage'),
+                        onclick: (e) => {
+                            openLightbox([{ src: a.image, alt: altObj }], 0, e.currentTarget);
+                        }
+                    }, [thumbImg]);
+
+                    thumbImg.addEventListener('error', () => {
+                        thumbBtn.remove();
+                        li.classList.remove('award-item');
+                    });
+
+                    li.append(thumbBtn);
+                }
+
+                awards.append(li);
+            });
         }
 
         const certs = $('#certifications-list');

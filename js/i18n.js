@@ -86,7 +86,8 @@ window.I18N = {
             experience: 'Professional Experience',
             awards: 'Awards, Honors & Scholarships',
             certifications: 'Certifications',
-            skills: 'Methods, Tools & Languages'
+            skills: 'Methods, Tools & Languages',
+            openAwardImage: 'View award photo / certificate'
         },
         contact: {
             kicker: 'Get in Touch',
@@ -214,7 +215,8 @@ window.I18N = {
             experience: 'Experiência Profissional',
             awards: 'Prémios, Distinções e Bolsas',
             certifications: 'Certificações',
-            skills: 'Métodos, Ferramentas e Idiomas'
+            skills: 'Métodos, Ferramentas e Idiomas',
+            openAwardImage: 'Ver foto / certificado do prémio'
         },
         contact: {
             kicker: 'Contacto',
